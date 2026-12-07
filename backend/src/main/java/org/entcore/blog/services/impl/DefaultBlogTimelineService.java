@@ -34,6 +34,7 @@ import org.entcore.common.neo4j.Neo;
 import org.entcore.common.notification.NotificationUtils;
 import org.entcore.common.notification.TimelineHelper;
 import org.entcore.common.user.UserInfos;
+import com.mongodb.ReadPreference;
 import io.vertx.core.Handler;
 import io.vertx.core.Vertx;
 import io.vertx.core.eventbus.EventBus;
@@ -125,7 +126,7 @@ public class DefaultBlogTimelineService implements BlogTimelineService {
 						final JsonObject keys = new JsonObject().put("title", 1).put("blog", 1);
 						final JsonArray fetch = new JsonArray().add("blog");
 
-						mongo.findOne("posts", MongoQueryBuilder.build(query), keys, fetch,
+						mongo.findOne("posts", MongoQueryBuilder.build(query), keys, fetch, null, ReadPreference.primary(),
 								MongoDbResult.validResultHandler(new Handler<Either<String,JsonObject>>() {
 							public void handle(Either<String, JsonObject> event) {
 								if(event.isLeft())
@@ -241,7 +242,8 @@ public class DefaultBlogTimelineService implements BlogTimelineService {
 	private void findRecipients(String collection, final Bson query, JsonObject keys,
 															final JsonArray fetch, final String filterRights, final UserInfos user,
 															final Handler<Map<String, Object>> handler) {
-		mongo.findOne(collection, MongoQueryBuilder.build(query), keys, fetch, new Handler<Message<JsonObject>>() {
+		// Read on primary: the post may have been created a few ms earlier (create + publish)
+		mongo.findOne(collection, MongoQueryBuilder.build(query), keys, fetch, null, ReadPreference.primary(), new Handler<Message<JsonObject>>() {
 			@Override
 			public void handle(Message<JsonObject> event) {
 				if ("ok".equals(event.body().getString("status"))) {
