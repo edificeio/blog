@@ -1,7 +1,7 @@
 /*
- * Copyright © "Edifice" (SAS “WebServices pour l’Education”), 2024
+ * Copyright © "Edifice", 2024
  *
- * This program is published by "Edifice" (SAS “WebServices pour l’Education”).
+ * This program is published by "Edifice".
  * You must indicate the name of the software and the company in any production /contribution
  * using the software and indicate on the home page of the software industry in question,
  * "powered by Edifice" with a reference to the website: https://edifice.io/.
