@@ -79,7 +79,9 @@ export const PostPreview = ({ post, index }: PostPreviewProps) => {
       if (mediaTags?.length) {
         setMediaURLs(
           mediaTags
-            .filter((tag) => tag.includes('img'))
+            // Match the tag name only: an iframe or video whose URL contains
+            // "img" (e.g. i.ytimg.com) must not be rendered as an image.
+            .filter((tag) => /^<img\b/i.test(tag))
             .map((tag) => {
               const srcMatch = getSrc.exec(tag);
               if (srcMatch?.length) {
